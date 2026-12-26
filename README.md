@@ -20,8 +20,8 @@ Each project README includes setup instructions, examples, verification details,
 
 ## Verification
 
-- Security Log Analyzer: 20 local tests passed; two live MySQL tests require the database integration workflow.
+- Security Log Analyzer: 20 local tests passed; all 22 tests, including two live MySQL tests, passed in [GitHub Actions](https://github.com/aadamhansen/projects/actions/runs/52024404307).
 - Car Dealership: compiled with C++17; customer browsing, purchase total, and administrator inventory flows checked.
-- Starbucks: Python syntax checked; the Coursework checks workflow validates the database import, stored routines, and console against disposable MySQL.
+- Starbucks: database import, stored routines, and the complete console flow passed against disposable MySQL 8.4 in [Coursework checks](https://github.com/aadamhansen/projects/actions/runs/52027857420). Both Python interfaces compile; GUI interaction remains unverified.
 
 View [GitHub Actions](https://github.com/aadamhansen/projects/actions) for current CI results. The classroom apps have documented limitations; this portfolio does not claim production deployment.
