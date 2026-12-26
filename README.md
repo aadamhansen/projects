@@ -9,3 +9,7 @@ See [setup instructions and project details](starbucks-store-management/README.m
 ## Security Log Analyzer
 
 [Python authentication log analyzer](security-log-analyzer/README.md) with configurable rolling-window alerts, CSV/JSON reports, and optional MySQL persistence.
+
+## Car Dealership Management System
+
+[C++ car dealership program](car-dealership-management/README.md) with object-oriented vehicle management and purchase calculations. Moved from the Resume repository.
