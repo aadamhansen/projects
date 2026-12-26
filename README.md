@@ -1,15 +1,27 @@
-# Projects
+# Adam Hansen — Project Portfolio
 
-## Starbucks Store Management System
+Computer Science student at Florida Atlantic University, interested in cybersecurity, cloud platforms, and software engineering. Expected graduation: May 2028.
 
-Python and MySQL database coursework by Adam Hansen and Elijah Smith, including a console application, Tkinter GUI, and database export.
+## Projects
 
-See [setup instructions and project details](starbucks-store-management/README.md).
+| Project | Technologies | What to explore |
+| --- | --- | --- |
+| [Security Log Analyzer](security-log-analyzer/README.md) | Python, SQL, MySQL | Rolling-window failed-login detection, validated CSV input, CSV/JSON reports, and optional event storage |
+| [Starbucks Store Management System](starbucks-store-management/README.md) | Python, MySQL, Tkinter | Relational modeling, parameterized queries, stored routines, transactions, and desktop interfaces |
+| [Car Dealership Management System](car-dealership-management/README.md) | C++ | Classes, encapsulation, operator overloading, friend functions, and inventory/purchase simulation |
 
-## Security Log Analyzer
+Each project README includes setup instructions, examples, verification details, and known limitations. Starbucks coursework credits both Adam Hansen and Elijah Smith.
 
-[Python authentication log analyzer](security-log-analyzer/README.md) with configurable rolling-window alerts, CSV/JSON reports, and optional MySQL persistence.
+## Start here
 
-## Car Dealership Management System
+- **No database needed:** run the Security Log Analyzer against its fictional sample CSV.
+- **C++ example:** compile the dealership app and follow the captured purchase session.
+- **Database example:** import the Starbucks sample into a disposable local MySQL database and run the console or GUI.
 
-[C++ car dealership program](car-dealership-management/README.md) with object-oriented vehicle management and purchase calculations. Moved from the Resume repository.
+## Verification
+
+- Security Log Analyzer: 20 local tests passed; two live MySQL tests require the database integration workflow.
+- Car Dealership: compiled with C++17; customer browsing, purchase total, and administrator inventory flows checked.
+- Starbucks: Python syntax checked; the Coursework checks workflow validates the database import, stored routines, and console against disposable MySQL.
+
+View [GitHub Actions](https://github.com/aadamhansen/projects/actions) for current CI results. The classroom apps have documented limitations; this portfolio does not claim production deployment.

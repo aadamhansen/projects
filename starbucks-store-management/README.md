@@ -55,4 +55,28 @@ This is an academic project, with no affiliation with Starbucks. Both original p
 
 ## Validation
 
-Both Python files pass syntax compilation. Database import and interactive execution require a local MySQL server; they have not been run in the preparation environment.
+Both Python files pass syntax compilation. The repository's **Coursework checks** GitHub Actions workflow imports the SQL export into a disposable MySQL 8.4 server and exercises the stored routines and the original console. See the latest Actions run for the actual result. The GUI is syntax-checked; its visual behavior has not been manually verified.
+
+The opt-in integration check uses a freshly imported, disposable database: it creates customer `7` and updates a product through the console. Do not point it at personal data. After importing the SQL into a fresh test database, set `RUN_STARBUCKS_TESTS=1` and `TEST_MYSQL_PASSWORD` in your terminal, then run:
+
+```sh
+python -m unittest discover -s tests -p '*test.py' -v
+```
+
+## Database relationships
+
+| Table | Role and relationships |
+| --- | --- |
+| `customer` | Customer profiles with unique email addresses |
+| `employee` | Staff referenced by orders |
+| `customerorder` | Each order references one customer and one employee |
+| `orderdetail` | Order/product links with quantity and historical item price; composite order/line primary key |
+| `product` | Current catalog prices with a nonnegative-price constraint |
+| `payment` | Recorded payments; the unique order ID permits at most one payment per order |
+
+`ordertotals` summarizes historical line amounts. The stored function returns an order total; the stored procedure returns recorded payments for a customer. Current product prices do not change historical line prices.
+
+## Scope
+
+This coursework version supports reporting, customer creation, receipts, and price updates. It does not implement a full checkout, stock tracking, payroll, deployment, or multiple payments per order. The console is sequential rather than a free-navigation menu. The GUI implements customer creation and receipts only.
+

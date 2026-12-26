@@ -1,0 +1,56 @@
+name: Coursework checks
+
+on:
+  push:
+    paths: ['car-dealership-management/**', 'starbucks-store-management/**', '.github/workflows/portfolio-checks.yml']
+  pull_request:
+    paths: ['car-dealership-management/**', 'starbucks-store-management/**', '.github/workflows/portfolio-checks.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dealership:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build original coursework
+        run: g++ -std=c++17 -Wall -Wextra -pedantic car-dealership-management/CarDealership.cpp -o /tmp/dealership
+      - name: Check purchase calculation
+        run: |
+          printf '2\n2\nn\n1\n4\nn\n' | timeout 10s /tmp/dealership > /tmp/purchase.txt
+          grep -F 'Total Cost (With warranty and taxes): $26988.06' /tmp/purchase.txt
+  starbucks:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-coursework-ci
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -p$MYSQL_ROOT_PASSWORD"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    defaults:
+      run:
+        working-directory: starbucks-store-management
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Import database into disposable MySQL
+        env:
+          MYSQL_PWD: disposable-coursework-ci
+        run: mysql --protocol=TCP -h 127.0.0.1 -u root < sql/starbucks.sql
+      - name: Compile both Python interfaces
+        run: python -m py_compile console.py gui.py
+      - name: Exercise stored routines and original console
+        env:
+          RUN_STARBUCKS_TESTS: '1'
+          TEST_MYSQL_PASSWORD: disposable-coursework-ci
+        run: python -m unittest discover -s tests -p '*test.py' -v

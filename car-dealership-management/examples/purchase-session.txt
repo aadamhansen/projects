@@ -1,0 +1,54 @@
+Inputs: customer (2), purchase (2), details (n), car ID (1), no warranty (4), review (n).
+
+
+============================================
+   DEALERSHIP FRIEND FUNCTION DEMONSTRATION   
+============================================
+
+[Market Analysis using operator +]
+Average Price of Hyundai Elantra (ID 1) and Honda Accord (ID 3): $18783
+
+[Customer Recommendation using operator <]The Elantra (ID 1) is currently the **better value** deal (lower price/year ratio) than the F-150 (ID 2).
+
+--- Estimated Ownership Cost ---
+Ford F-150 estimated annual fuel cost (15000.00 miles): $2850.00
+
+============================================
+Are you an admin or a customer? (1 for Admin, 2 for Customer): 
+---- Customer Menu ----
+1. Display cars
+2. Purchase car
+3. Exit
+Enter your choice: 
+--- Inventory ---
+[1] ID: 1 | Brand: Hyundai | Model: Elantra | Year: 2023 | Price: $25460.43
+[2] ID: 2 | Brand: Ford | Model: F-150 | Year: 2022 | Price: $45540.42
+[3] ID: 3 | Brand: Honda | Model: Accord | Year: 2014 | Price: $12105.53
+
+Would you like to view more details of a car? (y/n): 
+Enter the ID of the car you would like to purchase: 
+Model: Elantra | Brand: Hyundai
+Price: $25460.43
+
+Subtotal: $25460.43
+Sales Tax (6%): $1527.63
+Subtotal (With Taxes): $26988.06
+
+---- Warranty Options ----
+1. Basic Warranty - $500
+2. Extended Warranty - $1000
+3. Premium Warranty - $1500
+4. No warranty
+
+Enter your choice (1-4): No warranty selected.
+
+Model: Elantra | Brand: Hyundai
+Price: $25460.43
+
+Subtotal: $25460.43
+Sales Tax (6%): $1527.63
+Subtotal (With Taxes): $26988.06
+Warranty: $0.00
+Total Cost (With warranty and taxes): $26988.06
+
+Would you like to leave a review for a car? (y/n): No review added.
