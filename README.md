@@ -2,26 +2,20 @@
 
 Computer Science student at Florida Atlantic University, interested in cybersecurity, cloud platforms, and software engineering. Expected graduation: May 2028.
 
-## Projects
+Each project now has its own public repository, with source code, setup instructions, examples, and automated checks.
 
-| Project | Technologies | What to explore |
+| Project | Technologies | What it demonstrates |
 | --- | --- | --- |
-| [Security Log Analyzer](security-log-analyzer/README.md) | Python, SQL, MySQL | Rolling-window failed-login detection, validated CSV input, CSV/JSON reports, and optional event storage |
-| [Starbucks Store Management System](starbucks-store-management/README.md) | Python, MySQL, Tkinter | Relational modeling, parameterized queries, stored routines, transactions, and desktop interfaces |
-| [Car Dealership Management System](car-dealership-management/README.md) | C++ | Classes, encapsulation, operator overloading, friend functions, and inventory/purchase simulation |
-
-Each project README includes setup instructions, examples, verification details, and known limitations. Starbucks coursework credits both Adam Hansen and Elijah Smith.
-
-## Start here
-
-- **No database needed:** run the Security Log Analyzer against its fictional sample CSV.
-- **C++ example:** compile the dealership app and follow the captured purchase session.
-- **Database example:** import the Starbucks sample into a disposable local MySQL database and run the console or GUI.
+| [Security Log Analyzer](https://github.com/aadamhansen/security-log-analyzer) | Python, SQL, MySQL | Validated authentication logs, rolling-window alerts, CSV/JSON reports, and optional database storage |
+| [Starbucks Store Management System](https://github.com/aadamhansen/starbucks-store-management) | Python, MySQL, Tkinter | Relational modeling, reporting, stored routines, transactions, and desktop interfaces |
+| [Car Dealership Management System](https://github.com/aadamhansen/car-dealership-management) | C++ | Classes, encapsulation, inventory simulation, purchase calculations, operator overloading, and friend functions |
 
 ## Verification
 
-- Security Log Analyzer: 20 local tests passed; all 22 tests, including two live MySQL tests, passed in [GitHub Actions](https://github.com/aadamhansen/projects/actions/runs/52024404307).
-- Car Dealership: compiled with C++17; customer browsing, purchase total, and administrator inventory flows checked.
-- Starbucks: database import, stored routines, and the complete console flow passed against disposable MySQL 8.4 in [Coursework checks](https://github.com/aadamhansen/projects/actions/runs/52027857420). Both Python interfaces compile; GUI interaction remains unverified.
+- [Security Log Analyzer checks](https://github.com/aadamhansen/security-log-analyzer/actions): all 22 tests passed, including live MySQL integration tests.
+- [Starbucks checks](https://github.com/aadamhansen/starbucks-store-management/actions): database import, stored routines, and the complete console flow passed against MySQL 8.4; both Python interfaces compile. GUI interaction remains unverified.
+- [Dealership checks](https://github.com/aadamhansen/car-dealership-management/actions): C++17 compilation and purchase-total check passed. Local administrator inventory flows and environment-variable login handling were also exercised.
 
-View [GitHub Actions](https://github.com/aadamhansen/projects/actions) for current CI results. The classroom apps have documented limitations; this portfolio does not claim production deployment.
+Starbucks coursework credits both Adam Hansen and Elijah Smith. Project READMEs explain classroom limitations and the dealership's local password configuration.
+
+See my [GitHub profile](https://github.com/aadamhansen) for an introduction and pinned projects. This repository is the portfolio index; use the linked repositories for current code and updates. Earlier versions remain in this repository's history.
